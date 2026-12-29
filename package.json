@@ -1,0 +1,9 @@
+{
+  "name": "xadrez",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de xadrez para o navegador, contra o computador ou entre duas pessoas",
+  "scripts": {
+    "test": "node --test testes/motor.test.js"
+  }
+}

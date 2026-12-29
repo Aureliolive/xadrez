@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xadrez</title>
+  <meta name="description" content="Jogue xadrez contra o computador ou com outra pessoa.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <h1 class="oculto">Xadrez</h1>
+
+    <section class="mesa" aria-label="Tabuleiro">
+      <div class="jogador" id="jogador-cima"><span class="nome"></span><span class="capturas"></span></div>
+      <div class="tabuleiro" id="tabuleiro"></div>
+      <div class="jogador" id="jogador-baixo"><span class="nome"></span><span class="capturas"></span></div>
+    </section>
+
+    <section class="painel" aria-label="Partida">
+      <p class="situacao" id="situacao" role="status"></p>
+      <ol class="lances" id="lances" aria-label="Lances" tabindex="0"></ol>
+      <div class="acoes">
+        <button type="button" id="desfazer">Desfazer</button>
+        <button type="button" id="girar">Girar tabuleiro</button>
+        <button type="button" id="nova" class="principal">Nova partida</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo-nova" aria-labelledby="titulo-nova">
+    <form method="dialog">
+      <h2 id="titulo-nova">Nova partida</h2>
+      <fieldset>
+        <legend>Adversário</legend>
+        <label><input type="radio" name="modo" value="computador"><span>Computador</span></label>
+        <label><input type="radio" name="modo" value="dupla"><span>Outra pessoa</span></label>
+      </fieldset>
+      <fieldset class="so-computador">
+        <legend>Nível</legend>
+        <label><input type="radio" name="nivel" value="facil"><span>Fácil</span></label>
+        <label><input type="radio" name="nivel" value="medio"><span>Médio</span></label>
+        <label><input type="radio" name="nivel" value="dificil"><span>Difícil</span></label>
+      </fieldset>
+      <fieldset class="so-computador">
+        <legend>Você joga de</legend>
+        <label><input type="radio" name="cor" value="brancas"><span>Brancas</span></label>
+        <label><input type="radio" name="cor" value="pretas"><span>Pretas</span></label>
+        <label><input type="radio" name="cor" value="sorteio"><span>Sorteio</span></label>
+      </fieldset>
+      <div class="acoes">
+        <button value="cancelar" formnovalidate>Cancelar</button>
+        <button value="iniciar" class="principal">Começar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-promocao" aria-labelledby="titulo-promocao">
+    <form method="dialog">
+      <h2 id="titulo-promocao">Promover o peão a</h2>
+      <div class="promocao" id="promocao"></div>
+    </form>
+  </dialog>
+
+  <script src="js/motor.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>
